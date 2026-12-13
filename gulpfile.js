@@ -6,7 +6,6 @@ var paths = {
 };
 
 let gulp = require('gulp');
-let sourcemaps = require('gulp-sourcemaps');
 const sass = require('gulp-sass')(require('sass'));
 let rename = require('gulp-rename');
 let postcss = require('gulp-postcss');
@@ -17,8 +16,7 @@ let browserSync = require('browser-sync').create();
 function styles(done) {
     return (
         gulp
-            .src(paths.styles.src)
-            .pipe(sourcemaps.init())
+            .src(paths.styles.src, { sourcemaps: true })
 
             .pipe(sass({
                 outputStyle: 'expanded'
@@ -32,8 +30,7 @@ function styles(done) {
             .pipe(postcss([autoprefixer(), cssnano()]))
             .pipe(rename({ suffix: '.min' }))
 
-            .pipe(sourcemaps.write('.'))
-            .pipe(gulp.dest(paths.styles.dest))
+            .pipe(gulp.dest(paths.styles.dest, { sourcemaps: '.' }))
 
             .pipe(browserSync.stream())
     );
